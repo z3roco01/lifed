@@ -222,7 +222,7 @@ public class SessionManager {
         ServerTickRateManager serverTickManager = Lifed.server.tickRateManager();
 
         if (serverTickManager.isSprinting()) {
-            serverTickManager.stopSprinting();
+            serverTickManager.stopSprinting(null);
         }
 
         serverTickManager.setFrozen(true);

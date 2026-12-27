@@ -4,6 +4,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.TeamColor;
+
+import java.util.Optional;
 
 public class TeamUtil {
     /**
@@ -12,7 +15,7 @@ public class TeamUtil {
      * @param colour the colour of the team
      * @return the new or already existing Team object
      */
-    public static PlayerTeam createTeam(String name, ChatFormatting colour) {
+    public static PlayerTeam createTeam(String name, TeamColor colour) {
         Scoreboard scoreboard = ScoreboardUtil.getScoreboard();
 
         // check if it already exists
@@ -23,7 +26,7 @@ public class TeamUtil {
 
         // Create the Team Object
         PlayerTeam team = scoreboard.addPlayerTeam(name);
-        team.setColor(colour);
+        team.setColor(Optional.of(colour));
 
         return team;
     }

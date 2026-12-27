@@ -6,6 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import z3roco01.lifed.config.ConfigFiles;
@@ -29,6 +30,6 @@ public class WolfSpawnExpansion {
      */
     private static void registerWoodsLike(TagKey<Biome> tag) {
         BiomeModifications.addSpawn(BiomeSelectors.tag(tag),
-                MobCategory.CREATURE, EntityType.WOLF, 5, 4, 4);
+                MobCategory.CREATURE, EntityTypes.WOLF, 5, 4, 4);
     }
 }
