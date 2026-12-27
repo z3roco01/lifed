@@ -6,6 +6,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.PlayerTeam;
+import net.minecraft.world.scores.TeamColor;
 import org.jspecify.annotations.Nullable;
 import z3roco01.lifed.Lifed;
 import z3roco01.lifed.config.ConfigFiles;
@@ -51,11 +52,11 @@ public class LifeManager {
      */
     private static void initializeTeams() {
         // letters at the start of team names so they appear in the correct order based on number of lives
-        FOUR_PLUS_TEAM = TeamUtil.createTeam("a_four_lives", ChatFormatting.DARK_GREEN);
-        THREE_TEAM = TeamUtil.createTeam("b_three_lives", ChatFormatting.GREEN);
-        TWO_TEAM = TeamUtil.createTeam("c_two_lives", ChatFormatting.YELLOW);
-        ONE_TEAM = TeamUtil.createTeam("d_one_life", ChatFormatting.RED);
-        ZERO_TEAM = TeamUtil.createTeam("e_zero_lives", ChatFormatting.GRAY);
+        FOUR_PLUS_TEAM = TeamUtil.createTeam("a_four_lives", TeamColor.DARK_GREEN);
+        THREE_TEAM = TeamUtil.createTeam("b_three_lives", TeamColor.GREEN);
+        TWO_TEAM = TeamUtil.createTeam("c_two_lives", TeamColor.YELLOW);
+        ONE_TEAM = TeamUtil.createTeam("d_one_life", TeamColor.RED);
+        ZERO_TEAM = TeamUtil.createTeam("e_zero_lives", TeamColor.GRAY);
     }
 
     /**

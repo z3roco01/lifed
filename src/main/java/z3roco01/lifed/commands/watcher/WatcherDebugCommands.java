@@ -1,12 +1,12 @@
 package z3roco01.lifed.commands.watcher;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.FloatArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import z3roco01.lifed.Lifed;
@@ -23,8 +23,8 @@ public class WatcherDebugCommands extends WatcherCommandRegisterer {
         if(ConfigFiles.gameplay.watcherDebug) {
             dispatcher.register(base.then(Commands.literal("debug")
                             .then(Commands.literal("boogeychance")
-                                    .then(Commands.argument("chance", FloatArgumentType.floatArg(0f, 1f)).executes(ctx -> {
-                                        ConfigFiles.boogey.sequentialBoogeyChange = FloatArgumentType.getFloat(ctx, "chance");
+                                    .then(Commands.argument("chance", FloatArgument.floatArg(0f, 1f)).executes(ctx -> {
+                                        ConfigFiles.boogey.sequentialBoogeyChange = FloatArgument.getFloat(ctx, "chance");
                                         ctx.getSource().sendSuccess(() -> Component.literal("new chance: " + ConfigFiles.boogey.sequentialBoogeyChange), false);
 
                                         return 1;

@@ -20,7 +20,7 @@ public class PlayerUtil {
      * @param effect the effect to add
      * @param duration how many SECONDS it will last
      */
-    public static void addStatusEffect(ServerPlayer player, MobEffect effect, int duration) {
-        player.addEffect(new MobEffectInstance(Holder.direct(effect), duration*20));
+    public static void addStatusEffect(ServerPlayer player, MobEffect effect, int duration, boolean ambient) {
+        player.addEffect(new MobEffectInstance(Holder.direct(effect), duration*20, 0, ambient, true));
     }
 }

@@ -1,13 +1,13 @@
 package z3roco01.lifed.commands.watcher;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import z3roco01.lifed.config.ConfigFiles;
 import z3roco01.lifed.features.BoogeymanManager;
 
@@ -19,8 +19,8 @@ public class WatcherBoogeymanCommands extends WatcherCommandRegisterer {
                     BoogeymanManager.rollBoogeys(ConfigFiles.boogey.maxBoogeymen);
                         return 1;
                 })
-                        .then(Commands.argument("max", IntegerArgumentType.integer(1)).executes(ctx -> {
-                            BoogeymanManager.rollBoogeys(IntegerArgumentType.getInteger(ctx, "max"));
+                        .then(Commands.argument("max", IntegerArgument.integer(1)).executes(ctx -> {
+                            BoogeymanManager.rollBoogeys(IntegerArgument.getInteger(ctx, "max"));
                             return 1;
                         })))
                 .then(Commands.literal("cure")

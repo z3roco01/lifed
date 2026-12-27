@@ -1,13 +1,13 @@
 package z3roco01.lifed.commands.watcher;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.server.level.ServerPlayer;
 import z3roco01.lifed.features.LifeManager;
 
@@ -27,8 +27,8 @@ public class WatcherLivesCommands extends WatcherCommandRegisterer {
                         // lets admins set the life count of a player
                         .then(Commands.literal("set")
                                 .then(Commands.argument("targets", EntityArgument.players())
-                                        .then(Commands.argument("lives", IntegerArgumentType.integer()).executes(ctx -> {
-                                            int newLives = IntegerArgumentType.getInteger(ctx, "lives");
+                                        .then(Commands.argument("lives", IntegerArgument.integer()).executes(ctx -> {
+                                            int newLives = IntegerArgument.getInteger(ctx, "lives");
                                             Collection<ServerPlayer> players =
                                                     EntityArgument.getPlayers(ctx, "targets");
 

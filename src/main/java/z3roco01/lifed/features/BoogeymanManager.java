@@ -63,8 +63,8 @@ public class BoogeymanManager {
         player.playSound(SoundEvents.PLAYER_LEVELUP, 1, 1);
 
         // give them 10 seconds of regen and resistance
-        PlayerUtil.addStatusEffect(player, MobEffects.REGENERATION.value(), 10);
-        PlayerUtil.addStatusEffect(player, MobEffects.RESISTANCE.value(), 10);
+        PlayerUtil.addStatusEffect(player, MobEffects.REGENERATION.value(), 10, true);
+        PlayerUtil.addStatusEffect(player, MobEffects.RESISTANCE.value(), 10, true);
 
         if(ConfigFiles.gameplay.logEvents)
             Lifed.LOGGER.info(player.getPlainTextName() + " has been cured");

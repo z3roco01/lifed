@@ -1,12 +1,12 @@
 package z3roco01.lifed.commands.watcher;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import z3roco01.lifed.features.AutoSetup;
 import z3roco01.lifed.features.SessionManager;
 
@@ -19,8 +19,8 @@ public class WatcherSessionCommands extends WatcherCommandRegisterer{
                     return 1;
                 }))
 
-                .then(Commands.literal("start").then(Commands.argument("minutes", IntegerArgumentType.integer(1)).executes(ctx -> {
-                    SessionManager.start(IntegerArgumentType.getInteger(ctx, "minutes"));
+                .then(Commands.literal("start").then(Commands.argument("minutes", IntegerArgument.integer(1)).executes(ctx -> {
+                    SessionManager.start(IntegerArgument.getInteger(ctx, "minutes"));
                     return 1;
                 })))
 
@@ -47,12 +47,12 @@ public class WatcherSessionCommands extends WatcherCommandRegisterer{
                     AutoSetup.firstSession();
                     return 1;
                 }))
-                .then(Commands.literal("add").then(Commands.argument("minutes", IntegerArgumentType.integer(1)).executes(ctx -> {
-                    SessionManager.addMinutes(IntegerArgumentType.getInteger(ctx, "minutes"));
+                .then(Commands.literal("add").then(Commands.argument("minutes", IntegerArgument.integer(1)).executes(ctx -> {
+                    SessionManager.addMinutes(IntegerArgument.getInteger(ctx, "minutes"));
                     return 1;
                 })))
-                .then(Commands.literal("sub").then(Commands.argument("minutes", IntegerArgumentType.integer(1)).executes(ctx -> {
-                    SessionManager.subMinutes(IntegerArgumentType.getInteger(ctx, "minutes"));
+                .then(Commands.literal("sub").then(Commands.argument("minutes", IntegerArgument.integer(1)).executes(ctx -> {
+                    SessionManager.subMinutes(IntegerArgument.getInteger(ctx, "minutes"));
                     return 1;
                 })))
         ));

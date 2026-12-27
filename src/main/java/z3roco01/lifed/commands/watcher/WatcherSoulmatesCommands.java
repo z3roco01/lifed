@@ -11,7 +11,8 @@ import z3roco01.lifed.features.SoulmateManager;
 public class WatcherSoulmatesCommands extends WatcherCommandRegisterer {
     @Override
     public void registerWatcher(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext registryAccess, Commands.CommandSelection environment, ArgumentBuilder<CommandSourceStack, LiteralArgumentBuilder<CommandSourceStack>> base) {
-        dispatcher.register(base.then(Commands.literal("soulmates")
+        //TODO: SOULMATES
+        /*dispatcher.register(base.then(Commands.literal("soulmates")
                         .then(Commands.literal("roll").executes(ctx -> {
                             SoulmateManager.rollSoulmates();
 
@@ -22,6 +23,6 @@ public class WatcherSoulmatesCommands extends WatcherCommandRegisterer {
 
                             return 1;
                         }))
-                ));
+                ));*/
     }
 }

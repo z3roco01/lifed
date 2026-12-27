@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -128,7 +129,7 @@ public abstract class ServerPlayerEntityMixin extends Player implements WolfCoun
         // if they just lost their life, summon a lightening
         if(livesBeforeDeath == 1) {
             for(int i = 0; i < ConfigFiles.gameplay.lightningsOnRedDeath; i++)
-                EntityType.LIGHTNING_BOLT.spawn(level(), bolt -> {bolt.setVisualOnly(true);}, blockPosition(), EntitySpawnReason.EVENT, false, false);
+                EntityTypes.LIGHTNING_BOLT.spawn(level(), bolt -> {bolt.setVisualOnly(true);}, blockPosition(), EntitySpawnReason.EVENT, false, false);
         }
 
         // remove one life

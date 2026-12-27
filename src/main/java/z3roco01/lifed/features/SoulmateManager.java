@@ -43,6 +43,8 @@ public class SoulmateManager {
      */
     public static void rollSoulmates() {
         clearSoulmates();
+        // TODO: FIX SOULAMTES !!!!
+        /*
         // copy of players
         ArrayList<ServerPlayer> players = new ArrayList<>(Lifed.server.getPlayerList().getPlayers());
         // hacky little source of random
@@ -84,7 +86,7 @@ public class SoulmateManager {
 
         for(SoulmatePair pair : soulmates.pairs) {
             initPair(pair);
-        }
+        }*/
     }
 
     /**
